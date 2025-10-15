@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Picker</title>
+    <script defer src="main.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <dialog id="confirmation">
+        <p>
+            The <span id="parsed_day"></span> of <span id="parsed_month"></span>, the year of <span id="parsed_year"></span>
+        </p>
+        <button onclick="{document.querySelector('#confirmation').close()}">Salve</button>
+    </dialog>
+    <dialog id="error_message">
+        <p class="error_message__content">replace me!</p>
+        <button onclick="{document.querySelector('#error_message').close()}">Understood</button>
+
+    </dialog>
+    <main>
+        <form id="date_form" action="">
+            <h1 class="title">SPQR</h1>
+            <h2 class="subtitle">Select a date for fullfilling your duty as Aquilifer</h2>
+            <input id="roman_day" type="text" placeholder="Day" autocomplete="off">
+            <input id="roman_month" type="text" placeholder="Month" autocomplete="off">
+            <input id="roman_year" type="text" placeholder="Year" autocomplete="off">
+            <button id="date_form_button" type="submit">Submit</button>
+            <span class="disclaimer">This is binding as long as the Roman Empire stands</span>
+        </form>
+    </main>
+
+</body>
+
+</html>
