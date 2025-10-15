@@ -37,15 +37,28 @@ form{
 
 input{
     padding: 1em;
+    border: 1px rgb(116, 13, 14) solid;
+    border-radius: 2px;
 }
 button{
     padding: 1em;
+    color: rgb(247, 208, 105);
+    background-color: rgb(116, 13, 14);
+    border: none;
+    box-shadow: 0px 1px 5px 0px black;;
+     margin-top: 1rem
 }
+button:focus-within{
+    box-shadow: none;
+}
+button:hover{
+    background-color: rgba(116, 13, 14, .9);
 
+}
 dialog{
     margin: auto;
     border: none;
-    padding: 2em 1em;
+    padding: 2em 4em;
     border-radius: 5px;
     box-shadow: 0px 5px 15px 5px black;
     background-color: rgb(247, 208, 105);
@@ -59,14 +72,22 @@ dialog{
        background-color: rgb(116, 13, 14);
        border: none;
        box-shadow: 0px 1px 5px 0px black;;
-        margin-top: 3rem
+        margin-top: 1rem
     }
 }
 dialog::backdrop{
     background-color: rgba(116, 13, 14, .8);
 }
-
-
+.hint_wrapper{
+    position: relative;
+}
+.hint{
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    color: rgb(116, 13, 14);
+    font-weight: 500;
+}
 @keyframes move_up {
     to{
         transform: translateY(-25%);

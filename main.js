@@ -74,17 +74,43 @@ const clearForm = () => {
 }
 
 document.getElementById("date_form").addEventListener("submit", (e) => onSubmit(e))
-document.getElementById("roman_day").addEventListener("submit", (e) => onSubmit(e))
-document.getElementById("roman_month").addEventListener("input", (e) => onInput(e))
-document.getElementById("roman_year").addEventListener("submit", (e) => onSubmit(e))
+document.getElementById("roman_day").addEventListener("input", (e) => onInput1(e))
+document.getElementById("roman_month").addEventListener("input", (e) => onInput2(e))
+document.getElementById("roman_year").addEventListener("input", (e) => onInput3(e))
 
-function onInput(e){
-    try{
-        console.log(parseRomanNumeral(e.target.value))
-    } catch (err){
-        console.log(err.message)
+function onInput1(e) {
+    clearHints(0)
+    if (e.target.value == "") return
+    try {
+        validateDay(parseRomanNumeral(e.target.value))
+    } catch (err) {
+        document.getElementById("hint1").textContent = err.message
     }
 }
+
+function onInput2(e) {
+    clearHints(1)
+    if (e.target.value == "") return
+    try {
+        validateMonth(parseRomanNumeral(e.target.value))
+    } catch (err) {
+        document.getElementById("hint2").textContent = err.message
+    }
+}
+
+function onInput3(e) {
+    clearHints(2)
+    if (e.target.value == "") return
+    try {
+        parseRomanNumeral(e.target.value)
+    } catch (err) {
+        document.getElementById("hint3").textContent = err.message
+    }
+}
+const clearHints = (i) => {
+    document.querySelectorAll(".hint")[i].textContent = ""
+}
+
 function onSubmit(e) {
     e.preventDefault()
     try {
@@ -101,12 +127,12 @@ function onSubmit(e) {
     clearForm()
 }
 const validateDay = (number) => {
-    if (number < 1 || number > 32)  throw new InvalidDayDateError("Thats not a valid day")
+    if (number < 1 || number > 32) throw new InvalidDayDateError("Number is to high")
     return true
 }
 const validateMonth = (number) => {
     if (number > 0 && number < 13) return true
-    throw new InvalidMonthDateError("Thats not a valid month")
+    throw new InvalidMonthDateError("Number is to high")
 }
 
 const showErrorMessage = (message) => {
@@ -143,7 +169,7 @@ const validateRomanNumeral = (romanNumeral) => {
         currentRomanNumeral = romanArray[i]
         currentValue = convertToArabicNumber(romanArray[i])
         nextValue = romanArray[i + 1] ? convertToArabicNumber(romanArray[i + 1]) : 0;
-        
+
         // If the next value is higher, substract the current value from it and add it to the total
         if (nextValue > currentValue) {
             total += nextValue - currentValue
@@ -156,20 +182,20 @@ const validateRomanNumeral = (romanNumeral) => {
             total += currentValue
         }
 
-          //Handle numeral counting and error
-          previousRomanNumeral == currentRomanNumeral ? count++ : count = 1;
-          if (count > 3) {
-              throw new ToManyConsecutiveNumeralsError("More than 3 consecutive numerals")
-          }
-  
-          if (nextValue > currentValue && count > 1) {
-              console.log(currentValue + " ||| " + nextValue )
-              throw new MoreThanOneSubtractionError("Only one subtractor is allowed")
-          }
-          //Enforce ceiling 
-          if (total >= ceiling) {
-              throw new NotModernRomanError("Does not follow Modern Roman format")
-          }
+        //Handle numeral counting and error
+        previousRomanNumeral == currentRomanNumeral ? count++ : count = 1;
+        if (count > 3) {
+            throw new ToManyConsecutiveNumeralsError("More than 3 consecutive numerals")
+        }
+
+        if (nextValue > currentValue && count > 1) {
+            console.log(currentValue + " ||| " + nextValue)
+            throw new MoreThanOneSubtractionError("Only one subtractor is allowed")
+        }
+        //Enforce ceiling 
+        if (total >= ceiling) {
+            throw new NotModernRomanError("Does not follow Modern Roman format")
+        }
         previousRomanNumeral = romanArray[i]
     }
     return true
@@ -181,7 +207,7 @@ const validateRomanNumeral = (romanNumeral) => {
  * @returns {int}
  */
 const parseRomanNumeral = (romanNumeral) => {
-    if(!validateRomanNumeral(romanNumeral)) return
+    if (!validateRomanNumeral(romanNumeral)) return
     const lowercase = romanNumeral.toLowerCase()
     const romanArray = lowercase.split("");
     let total = 0

@@ -12,7 +12,8 @@
 <body>
     <dialog id="confirmation">
         <p>
-            The <span id="parsed_day"></span> of <span id="parsed_month"></span>, the year of <span id="parsed_year"></span>
+            The <span id="parsed_day"></span> of <span id="parsed_month"></span>, the year of <span
+                id="parsed_year"></span>
         </p>
         <button onclick="{document.querySelector('#confirmation').close()}">Salve</button>
     </dialog>
@@ -25,9 +26,19 @@
         <form id="date_form" action="">
             <h1 class="title">SPQR</h1>
             <h2 class="subtitle">Select a date for fullfilling your duty as Aquilifer</h2>
+
             <input id="roman_day" type="text" placeholder="Day" autocomplete="off">
+            <div class="hint_wrapper">
+                <span id="hint1" class="hint"></span>
+            </div>
             <input id="roman_month" type="text" placeholder="Month" autocomplete="off">
+            <div class="hint_wrapper">
+                <span id="hint2" class="hint"></span>
+            </div>
             <input id="roman_year" type="text" placeholder="Year" autocomplete="off">
+            <div class="hint_wrapper">
+                <span id="hint3" class="hint"></span>
+            </div>
             <button id="date_form_button" type="submit">Submit</button>
             <span class="disclaimer">This is binding as long as the Roman Empire stands</span>
         </form>
